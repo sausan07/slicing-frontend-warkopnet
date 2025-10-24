@@ -1,5 +1,14 @@
 import formsPlugin from '@tailwindcss/forms';
-import defaultTheme from 'tailwindcss/defaultTheme';
+// import defaultTheme from 'tailwindcss/defaultTheme'; // <-- INI BARIS YANG ERROR
+
+// --- PERBAIKAN ---
+// Menggunakan createRequire untuk mengimpor modul CommonJS (defaultTheme)
+// di dalam file ES Module (.js dengan "type": "module")
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const defaultTheme = require('tailwindcss/defaultTheme');
+// --- AKHIR PERBAIKAN ---
+
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -54,3 +63,4 @@ export default {
     formsPlugin,
   ],
 }
+
