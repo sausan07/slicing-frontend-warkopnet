@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id" x-data="{ isDarkMode: false, isMobileMenuOpen: false, isModalOpen: false, activeDropdown: null }" x-init="isDarkMode = localStorage.getItem('isDarkMode') === 'true'" :class="{ 'dark': isDarkMode }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komunitas Diskusi - Gabung Sekarang!</title>
+  
+  <!-- Memuat file CSS yang di-build oleh Tailwind -->
+  <link href="./dist/output.css" rel="stylesheet">
+  
+  <!-- Preconnect untuk Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- 
+    Catatan: Font sudah diimpor melalui @import di src/input.css. 
+    Menambahkan link di sini adalah alternatif jika tidak menggunakan @import.
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  -->
+
+  <!-- Ikon (menggunakan Phosphor Icons sebagai contoh) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-base-200 text-neutral/80 dark:bg-dark-base-200 dark:text-dark-neutral/80">
+
+  <!-- ======================================= -->
+  <!-- HEADER & NAVBAR                         -->
+  <!-- ======================================= -->
+  <header class="sticky top-0 z-30 w-full bg-base-100/80 shadow-sm backdrop-blur-md dark:bg-dark-base-100/80">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2">
+          <svg class="h-8 w-8 text-primary dark:text-dark-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12 11.5C12.83 11.5 13.5 10.83 13.5 10C13.5 9.17 12.83 8.5 12 8.5C11.17 8.5 10.5 9.17 10.5 10C10.5 10.83 11.17 11.5 12 11.5ZM7 11.5C7.83 11.5 8.5 10.83 8.5 10C8.5 9.17 7.83 8.5 7 8.5C6.17 8.5 5.5 9.17 5.5 10C5.5 10.83 6.17 11.5 7 11.5ZM17 11.5C17.83 11.5 18.5 10.83 18.5 10C18.5 9.17 17.83 8.5 17 8.5C16.17 8.5 15.5 9.17 15.5 10C15.5 10.83 16.17 11.5 17 11.5Z" fill="currentColor"/></svg>
+          <span class="font-serif text-2xl font-bold text-neutral dark:text-dark-neutral">ForumKita</span>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden items-center space-x-8 md:flex">
+          <a href="#" class="font-medium text-neutral hover:text-primary dark:text-dark-neutral dark:hover:text-dark-primary">Home</a>
+          <a href="#kategori" class="font-medium text-neutral hover:text-primary dark:text-dark-neutral dark:hover:text-dark-primary">Kategori</a>
+          <a href="#diskusi" class="font-medium text-neutral hover:text-primary dark:text-dark-neutral dark:hover:text-dark-primary">Diskusi</a>
+          <a href="#fitur" class="font-medium text-neutral hover:text-primary dark:text-dark-neutral dark:hover:text-dark-primary">Fitur</a>
+        </nav>
+
+        <!-- Aksi (Tombol & Dark Mode) -->
+        <div class="flex items-center space-x-2">
+          <!-- Tombol Dark Mode -->
+          <button @click="isDarkMode = !isDarkMode; localStorage.setItem('isDarkMode', isDarkMode)" class="btn btn-ghost btn-sm h-10 w-10 p-0">
+            <i class="ph-fill ph-sun text-xl" x-show="!isDarkMode"></i>
+            <i class="ph-fill ph-moon text-xl" x-show="isDarkMode"></i>
+          </button>
+          
+          <!-- Tombol Dropdown (Contoh) -->
+          <div class="relative hidden sm:block" x-data="{ open: false }">
+            <button @click="open = !open" @click.outside="open = false" class="btn btn-outline btn-sm">
+              <span>Akun Saya</span>
+              <i class="ph-fill ph-caret-down ml-1"></i>
+            </button>
+            <div x-show="open" 
+                 x-transition:enter="transition ease-out duration-100"
+                 x-transition:enter-start="transform opacity-0 scale-95"
+                 x-transition:enter-end="transform opacity-100 scale-100"
+                 x-transition:leave="transition ease-in duration-75"
+                 x-transition:leave-start="transform opacity-100 scale-100"
+                 x-transition:leave-end="transform opacity-0 scale-95"
+                 class="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-base-100 py-1 shadow-lg ring-1 ring-neutral/5 dark:bg-dark-base-100 dark:ring-dark-neutral/10"
+                 style="display: none;">
+              <a href="#" class="block px-4 py-2 text-sm text-neutral hover:bg-base-300 dark:text-dark-neutral dark:hover:bg-dark-base-300">Profil</a>
+              <a href="#" class="block px-4 py-2 text-sm text-neutral hover:bg-base-300 dark:text-dark-neutral dark:hover:bg-dark-base-300">Pengaturan</a>
+              <a href="#" class="block px-4 py-2 text-sm text-danger hover:bg-danger/10 dark:text-dark-danger dark:hover:bg-dark-danger/10">Keluar</a>
+            </div>
+          </div>
+
+          <a href="#" class="btn btn-primary btn-sm hidden sm:inline-flex">Daftar</a>
+          
+          <!-- Tombol Menu Mobile -->
+          <button @click="isMobileMenuOpen = !isMobileMenuOpen" class="btn btn-ghost btn-sm h-10 w-10 p-0 md:hidden">
+            <i class="ph-fill ph-list text-2xl" x-show="!isMobileMenuOpen"></i>
+            <i class="ph-fill ph-x text-2xl" x-show="isMobileMenuOpen"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div x-show="isMobileMenuOpen" 
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95"
+         class="absolute left-0 z-20 w-full origin-top-right transform p-4 md:hidden"
+         style="display: none;">
+      <div class="rounded-lg bg-base-100 shadow-lg ring-1 ring-neutral/5 dark:bg-dark-base-100 dark:ring-dark-neutral/10">
+        <div class="space-y-1 p-4">
+          <a href="#" class="block rounded-lg px-3 py-2 text-base font-medium text-neutral hover:bg-base-300 dark:text-dark-neutral dark:hover:bg-dark-base-300">Home</a>
+          <a href="#kategori" class="block rounded-lg px-3 py-2 text-base font-medium text-neutral hover:bg-base-300 dark:text-dark-neutral dark:hover:bg-dark-base-300">Kategori</a>
+          <a href="#diskusi" class="block rounded-lg px-3 py-2 text-base font-medium text-neutral hover:bg-base-300 dark:text-dark-neutral dark:hover:bg-dark-base-300">Diskusi</a>
+          <a href="#fitur" class="block rounded-lg px-3 py-2 text-base font-medium text-neutral hover:bg-base-300 dark:text-dark-neutral dark:hover:bg-dark-base-300">Fitur</a>
+          <a href="#" class="block rounded-lg px-3 py-2 text-base font-medium text-neutral hover:bg-base-300 dark:text-dark-neutral dark:hover:bg-dark-base-300">Akun Saya</a>
+          <a href="#" class="mt-2 block w-full rounded-lg bg-primary px-3 py-2 text-center text-base font-medium text-white hover:bg-primary-focus dark:bg-dark-primary dark:text-neutral dark:hover:bg-dark-primary-focus">Daftar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================= -->
+  <!-- HERO SECTION                          -->
+  <!-- ======================================= -->
+  <main>
+    <section class="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <!-- Teks Hero -->
+        <div class="text-center lg:text-left">
+          <h1 class="text-4xl font-extrabold tracking-tight text-neutral dark:text-dark-neutral sm:text-5xl lg:text-6xl">
+            Grab a Coffee. Join the Conversation
+          </h1>
+          <p class="mt-6 text-lg text-neutral/80 dark:text-dark-neutral/80">
+            Selamat datang di ForumKita, tempat terbaik untuk berbagi pengetahuan, bertanya, dan terhubung dengan para profesional dan pegiat di bidang Anda.
+          </p>
+          <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+            <a href="#" class="btn btn-primary w-full sm:w-auto">
+              Mulai Diskusi
+              <i class="ph-fill ph-arrow-right ml-2"></i>
+            </a>
+            <a href="#" class="btn btn-outline w-full sm:w-auto">
+              Jelajahi Kategori
+            </a>
+          </div>
+        </div>
+        
+        <!-- Gambar Hero -->
+        <div class="relative">
+          <img src="https://placehold.co/600x450/4F2A4A/FFFFFF?text=Forum+App+Mockup" 
+               alt="Mockup aplikasi forum di smartphone"
+               class="aspect-[4/3] w-full rounded-2xl object-cover shadow-2xl">
+          <!-- Statistik Float -->
+          <div class="card absolute -bottom-8 right-8 flex items-center gap-4 p-4">
+            <div class="flex-shrink-0">
+              <img class="h-12 w-12 rounded-full" src="https://placehold.co/48x48/E98A5A/FFFFFF?text=JD" alt="Avatar John Doe">
+            </div>
+            <div>
+              <p class="font-semibold text-neutral dark:text-dark-neutral">Postingan Baru</p>
+              <p class="text-sm text-neutral/70 dark:text-dark-neutral/70">Oleh John Doe</p>
+            </div>
+            <div class="ml-2 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-dark-primary/20 dark:text-dark-primary">
+              <i class="ph-fill ph-chat-dots text-xl"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================= -->
+    <!-- KATEGORI DISKUSI                      -->
+    <!-- ======================================= -->
+    <section id="kategori" class="py-16 sm:py-24">
+      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold sm:text-4xl">Jelajahi Kategori Diskusi</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-neutral/70 dark:text-dark-neutral/70">
+            Temukan topik yang paling Anda minati, dari teknologi hingga hobi.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card Kategori 1 -->
+          <a href="#" class="card group hover:shadow-xl dark:hover:bg-dark-base-300">
+            <div class="card-body">
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-dark-primary/20 dark:text-dark-primary">
+                <i class="ph-fill ph-code text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold">Teknologi & Coding</h3>
+              <p class="mt-2 text-neutral/70 dark:text-dark-neutral/70">Diskusi seputar software, hardware, framework, dan bahasa pemrograman terkini.</p>
+              <span class="mt-4 inline-block font-semibold text-primary group-hover:underline dark:text-dark-primary">Lihat Topik <i class="ph-bold ph-arrow-right ml-1 text-sm"></i></span>
+            </div>
+          </a>
+          <!-- Card Kategori 2 -->
+          <a href="#" class="card group hover:shadow-xl dark:hover:bg-dark-base-300">
+            <div class="card-body">
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-500/10 text-blue-500 dark:bg-blue-400/20 dark:text-blue-400">
+                <i class="ph-fill ph-palette text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold">Desain & Kreatif</h3>
+              <p class="mt-2 text-neutral/70 dark:text-dark-neutral/70">Tempat berbagi karya, tips UI/UX, fotografi, dan seni digital lainnya.</p>
+              <span class="mt-4 inline-block font-semibold text-primary group-hover:underline dark:text-dark-primary">Lihat Topik <i class="ph-bold ph-arrow-right ml-1 text-sm"></i></span>
+            </div>
+          </a>
+          <!-- Card Kategori 3 -->
+          <a href="#" class="card group hover:shadow-xl dark:hover:bg-dark-base-300">
+            <div class="card-body">
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10 text-green-500 dark:bg-green-400/20 dark:text-green-400">
+                <i class="ph-fill ph-chart-line-up text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold">Bisnis & Marketing</h3>
+              <p class="mt-2 text-neutral/70 dark:text-dark-neutral/70">Strategi pemasaran, startup, investasi, dan pengembangan karir.</p>
+              <span class="mt-4 inline-block font-semibold text-primary group-hover:underline dark:text-dark-primary">Lihat Topik <i class="ph-bold ph-arrow-right ml-1 text-sm"></i></span>
+            </div>
+          </a>
+          <!-- Tambahan Card Kategori -->
+          <a href="#" class="card group hover:shadow-xl dark:hover:bg-dark-base-300">
+            <div class="card-body">
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-yellow-500/10 text-yellow-500 dark:bg-yellow-400/20 dark:text-yellow-400">
+                <i class="ph-fill ph-game-controller text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold">Gaming & Hobi</h3>
+              <p class="mt-2 text-neutral/70 dark:text-dark-neutral/70">Review game, setup PC, komunitas, dan hobi unik lainnya.</p>
+              <span class="mt-4 inline-block font-semibold text-primary group-hover:underline dark:text-dark-primary">Lihat Topik <i class="ph-bold ph-arrow-right ml-1 text-sm"></i></span>
+            </div>
+          </a>
+          <a href="#" class="card group hover:shadow-xl dark:hover:bg-dark-base-300">
+            <div class="card-body">
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-purple-500/10 text-purple-500 dark:bg-purple-400/20 dark:text-purple-400">
+                <i class="ph-fill ph-book-open text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold">Pendidikan</h3>
+              <p class="mt-2 text-neutral/70 dark:text-dark-neutral/70">Tips belajar, beasiswa, materi kuliah, dan pengembangan diri.</p>
+              <span class="mt-4 inline-block font-semibold text-primary group-hover:underline dark:text-dark-primary">Lihat Topik <i class="ph-bold ph-arrow-right ml-1 text-sm"></i></span>
+            </div>
+          </a>
+          <a href="#" class="card group hover:shadow-xl dark:hover:bg-dark-base-300">
+            <div class="card-body">
+              <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-500 dark:bg-red-400/20 dark:text-red-400">
+                <i class="ph-fill ph-heartbeat text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold">Gaya Hidup</h3>
+              <p class="mt-2 text-neutral/70 dark:text-dark-neutral/70">Kesehatan, olahraga, kuliner, dan tips seputar kehidupan sehari-hari.</p>
+              <span class="mt-4 inline-block font-semibold text-primary group-hover:underline dark:text-dark-primary">Lihat Topik <i class="ph-bold ph-arrow-right ml-1 text-sm"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="mt-12 text-center">
+          <a href="#" class="btn btn-secondary">
+            Lihat Semua Kategori
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================= -->
+    <!-- DISKUSI & FITUR                       -->
+    <!-- ======================================= -->
+    <section id="diskusi" class="bg-base-100 py-16 dark:bg-dark-base-100 sm:py-24">
+      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-3">
+          
+          <!-- Kolom Diskusi Terbaru -->
+          <div class="lg:col-span-2">
+            <h2 class="text-3xl font-bold">Diskusi Terbaru & Trending</h2>
+            
+            <div class="mt-8 space-y-6">
+              <!-- Diskusi 1 -->
+              <a href="#" class="block rounded-lg p-4 transition duration-300 hover:bg-base-200 dark:hover:bg-dark-base-200">
+                <div class="flex items-start gap-4">
+                  <img class="h-10 w-10 rounded-full" src="https://placehold.co/40x40/36D399/FFFFFF?text=A" alt="Avatar Anna">
+                  <div>
+                    <h4 class="font-semibold text-neutral dark:text-dark-neutral">Tips terbaik untuk memulai karir sebagai UI/UX Designer di 2025?</h4>
+                    <p class="mt-1 text-sm text-neutral/70 dark:text-dark-neutral/70">
+                      Dimulai oleh <span class="font-medium text-neutral dark:text-dark-neutral">Anna</span>
+                      <span class="mx-2 text-neutral/40 dark:text-dark-neutral/40">•</span>
+                      2 jam lalu
+                    </p>
+                    <div class="mt-2 flex gap-2">
+                      <span class="badge badge-primary">UI/UX</span>
+                      <span class="badge badge-secondary">Karir</span>
+                    </div>
+                  </div>
+                  <div class="ml-auto flex-shrink-0 text-right">
+                    <div class="flex items-center gap-1 text-sm font-medium text-neutral dark:text-dark-neutral">
+                      <i class="ph-fill ph-chat-circle-dots text-lg"></i>
+                      <span>12</span>
+                    </div>
+                    <div class="mt-1 flex items-center gap-1 text-sm text-neutral/70 dark:text-dark-neutral/70">
+                      <i class="ph-fill ph-eye text-lg"></i>
+                      <span>102</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <!-- Diskusi 2 -->
+              <a href="#" class="block rounded-lg p-4 transition duration-300 hover:bg-base-200 dark:hover:bg-dark-base-200">
+                <div class="flex items-start gap-4">
+                  <img class="h-10 w-10 rounded-full" src="https://placehold.co/40x40/3A9FBF/FFFFFF?text=B" alt="Avatar Budi">
+                  <div>
+                    <h4 class="font-semibold text-neutral dark:text-dark-neutral">[Webinar] Membangun Aplikasi Skala Besar dengan GoLang</h4>
+                    <p class="mt-1 text-sm text-neutral/70 dark:text-dark-neutral/70">
+                      Dimulai oleh <span class="font-medium text-neutral dark:text-dark-neutral">Budi</span>
+                      <span class="mx-2 text-neutral/40 dark:text-dark-neutral/40">•</span>
+                      5 jam lalu
+                    </p>
+                    <div class="mt-2 flex gap-2">
+                      <span class="badge" style="background-color: #fbbd2330; color: #e6a700;">Webinar</span>
+                      <span class="badge badge-primary">GoLang</span>
+                    </div>
+                  </div>
+                  <div class="ml-auto flex-shrink-0 text-right">
+                    <div class="flex items-center gap-1 text-sm font-medium text-neutral dark:text-dark-neutral">
+                      <i class="ph-fill ph-chat-circle-dots text-lg"></i>
+                      <span>45</span>
+                    </div>
+                    <div class="mt-1 flex items-center gap-1 text-sm text-neutral/70 dark:text-dark-neutral/70">
+                      <i class="ph-fill ph-eye text-lg"></i>
+                      <span>1.2k</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <!-- Diskusi 3 -->
+              <a href="#" class="block rounded-lg p-4 transition duration-300 hover:bg-base-200 dark:hover:bg-dark-base-200">
+                <div class="flex items-start gap-4">
+                  <img class="h-10 w-10 rounded-full" src="https://placehold.co/40x40/F87272/FFFFFF?text=C" alt="Avatar Citra">
+                  <div>
+                    <h4 class="font-semibold text-neutral dark:text-dark-neutral">Apa framework frontend JS favorit kalian selain React & Vue?</h4>
+                    <p class="mt-1 text-sm text-neutral/70 dark:text-dark-neutral/70">
+                      Dimulai oleh <span class="font-medium text-neutral dark:text-dark-neutral">Citra</span>
+                      <span class="mx-2 text-neutral/40 dark:text-dark-neutral/40">•</span>
+                      1 hari lalu
+                    </p>
+                    <div class="mt-2 flex gap-2">
+                      <span class="badge badge-primary">Frontend</span>
+                      <span class="badge" style="background-color: #f8727230; color: #f87272;">Polling</span>
+                    </div>
+                  </div>
+                  <div class="ml-auto flex-shrink-0 text-right">
+                    <div class="flex items-center gap-1 text-sm font-medium text-neutral dark:text-dark-neutral">
+                      <i class="ph-fill ph-chat-circle-dots text-lg"></i>
+                      <span>88</span>
+                    </div>
+                    <div class="mt-1 flex items-center gap-1 text-sm text-neutral/70 dark:text-dark-neutral/70">
+                      <i class="ph-fill ph-eye text-lg"></i>
+                      <span>2.4k</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            
+            <div class="mt-8 text-center">
+              <a href="#" class="btn btn-primary">Lihat Semua Diskusi</a>
+            </div>
+          </div>
+          
+          <!-- Kolom Fitur "Kenapa Bergabung?" -->
+          <aside id="fitur" class="rounded-2xl bg-secondary p-8 dark:bg-dark-secondary">
+            <img class="h-48 w-full rounded-lg object-cover" src="https://placehold.co/400x200/FDF9F7/4F2A4A?text=Community" alt="Tim komunitas berkolaborasi">
+            <h3 class="mt-6 text-2xl font-bold text-white">Kenapa Bergabung dengan ForumKita?</h3>
+            <p class="mt-4 text-white/80">Dapatkan akses ke fitur-fitur eksklusif yang dirancang untuk mendukung pertumbuhan karir dan pengetahuan Anda.</p>
+            <ul class="mt-6 space-y-4">
+              <li class="flex items-start gap-3">
+                <i class="ph-fill ph-check-circle mt-1 text-xl text-primary dark:text-dark-primary"></i>
+                <span class="text-white/90">Grup privat untuk diskusi mendalam.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="ph-fill ph-check-circle mt-1 text-xl text-primary dark:text-dark-primary"></i>
+                <span class="text-white/90">Sesi AMA (Ask Me Anything) dengan para ahli.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="ph-fill ph-check-circle mt-1 text-xl text-primary dark:text-dark-primary"></i>
+                <span class="text-white/90">Event webinar dan workshop eksklusif.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="ph-fill ph-check-circle mt-1 text-xl text-primary dark:text-dark-primary"></i>
+                <span class="text-white/90">Sistem reputasi untuk membangun kredibilitas.</span>
+              </li>
+            </ul>
+            <button @click="isModalOpen = true" class="btn btn-primary mt-8 w-full">
+              Lihat Demo Fitur
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================= -->
+    <!-- STATISTIK & TESTIMONIAL               -->
+    <!-- ======================================= -->
+    <section class="py-16 sm:py-24">
+      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        <!-- Statistik -->
+        <div class="text-center">
+          <h2 class="text-3xl font-bold sm:text-4xl">Statistik Komunitas</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-neutral/70 dark:text-dark-neutral/70">
+            Komunitas kami terus tumbuh setiap hari.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="card card-body text-center">
+            <i class="ph-fill ph-users-three mx-auto text-4xl text-primary dark:text-dark-primary"></i>
+            <p class="mt-2 text-4xl font-extrabold">150.2k</p>
+            <p class="text-neutral/70 dark:text-dark-neutral/70">Total Anggota</p>
+          </div>
+          <div class="card card-body text-center">
+            <i class="ph-fill ph-chats-circle mx-auto text-4xl text-secondary dark:text-dark-secondary"></i>
+            <p class="mt-2 text-4xl font-extrabold">2.5k</p>
+            <p class="text-neutral/70 dark:text-dark-neutral/70">Diskusi Aktif</p>
+          </div>
+          <div class="card card-body text-center">
+            <i class="ph-fill ph-check-circle mx-auto text-4xl text-success dark:text-dark-success"></i>
+            <p class="mt-2 text-4xl font-extrabold">40.9k</p>
+            <p class="text-neutral/70 dark:text-dark-neutral/70">Jawaban Terverifikasi</p>
+          </div>
+          <div class="card card-body text-center">
+            <i class="ph-fill ph-trophy mx-auto text-4xl text-warning dark:text-dark-warning"></i>
+            <p class="mt-2 text-4xl font-extrabold">124</p>
+            <p class="text-neutral/70 dark:text-dark-neutral/70">Top Kontributor</p>
+          </div>
+        </div>
+
+        <!-- Testimonial / Graph -->
+        <div class="card card-body mt-16">
+          <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+            <h3 class="text-2xl font-bold">Aktivitas Diskusi</h3>
+            <div class="flex gap-2">
+              <button class="btn btn-sm btn-ghost bg-primary/10 text-primary dark:bg-dark-primary/20 dark:text-dark-primary">Mingguan</button>
+              <button class="btn btn-sm btn-ghost">Bulanan</button>
+              <button class="btn btn-sm btn-ghost">Tahunan</button>
+            </div>
+          </div>
+          <!-- Placeholder untuk Graph -->
+          <div class="mt-8 h-64 w-full rounded-lg bg-base-200 p-4 dark:bg-dark-base-200">
+            <p class="flex h-full items-center justify-center text-center text-neutral/50 dark:text-dark-neutral/50">
+              [Placeholder untuk Grafik Aktivitas]
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================= -->
+    <!-- CONTOH KOMPONEN FORM & ALERT          -->
+    <!-- ======================================= -->
+    <section class="bg-base-100 py-16 dark:bg-dark-base-100 sm:py-24">
+      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold sm:text-4xl">Contoh Komponen</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-neutral/70 dark:text-dark-neutral/70">
+            Demonstrasi komponen form dan alert yang telah di-styling.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-2">
+          <!-- Form Example -->
+          <div class="rounded-lg border border-neutral/10 p-8 dark:border-dark-neutral/10">
+            <h3 class="mb-6 text-2xl font-bold">Formulir Kustom</h3>
+            <form action="#" class="space-y-4">
+              <div>
+                <label for="name" class="form-label">Nama Lengkap</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="John Doe">
+              </div>
+              <div>
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="john.doe@example.com">
+              </div>
+              <div>
+                <label for="kategori_form" class="form-label">Kategori Favorit</label>
+                <select id="kategori_form" name="kategori_form" class="form-select">
+                  <option>Teknologi</option>
+                  <option>Desain</option>
+                  <option>Bisnis</option>
+                </select>
+              </div>
+              <div>
+                <label for="pesan" class="form-label">Pesan</label>
+                <textarea id="pesan" name="pesan" rows="4" class="form-textarea" placeholder="Tulis pesan Anda..."></textarea>
+              </div>
+              <fieldset>
+                <legend class="form-label">Notifikasi</legend>
+                <div class="mt-2 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <input id="notif_email" name="notif" type="checkbox" class="form-checkbox">
+                    <label for="notif_email" class="text-sm text-neutral/80 dark:text-dark-neutral/80">Email</label>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="notif_push" name="notif" type="checkbox" class="form-checkbox" checked>
+                    <label for="notif_push" class="text-sm text-neutral/80 dark:text-dark-neutral/80">Push Notification</label>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="form-label">Tipe Akun</legend>
+                <div class="mt-2 flex gap-4">
+                  <div class="flex items-center gap-2">
+                    <input id="akun_personal" name="akun" value="personal" type="radio" class="form-radio">
+                    <label for="akun_personal" class="text-sm text-neutral/80 dark:text-dark-neutral/80">Personal</label>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input id="akun_pro" name="akun" value="pro" type="radio" class="form-radio" checked>
+                    <label for="akun_pro" class="text-sm text-neutral/80 dark:text-dark-neutral/80">Profesional</label>
+                  </div>
+                </div>
+              </fieldset>
+              <div class="pt-4">
+                <button type="submit" class="btn btn-primary">Kirim</button>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Alerts Example -->
+          <div class="space-y-4">
+            <h3 class="mb-6 text-2xl font-bold">Alert Kustom</h3>
+            <div class="alert alert-info" role="alert">
+              <i class="ph-fill ph-info mr-2 text-xl"></i>
+              Ini adalah contoh notifikasi <strong>info</strong>.
+            </div>
+            <div class="alert alert-success" role="alert">
+              <i class="ph-fill ph-check-circle mr-2 text-xl"></i>
+              Ini adalah contoh notifikasi <strong>sukses</strong>.
+            </div>
+            <div class="alert alert-warning" role="alert">
+              <i class="ph-fill ph-warning-circle mr-2 text-xl"></i>
+              Ini adalah contoh notifikasi <strong>peringatan</strong>.
+            </div>
+            <div class="alert alert-danger" role="alert">
+              <i class="ph-fill ph-x-circle mr-2 text-xl"></i>
+              Ini adalah contoh notifikasi <strong>bahaya</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================= -->
+    <!-- CTA (CALL TO ACTION)                  -->
+    <!-- ======================================= -->
+    <section class="bg-primary/90 py-16 text-white dark:bg-dark-primary/90 sm:py-24">
+      <div class="container mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-extrabold text-white dark:text-neutral sm:text-4xl">
+          Siap Bergabung dengan Komunitas Terbaik?
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-white/80 dark:text-neutral/80">
+          Daftar hari ini dan mulailah berkontribusi, belajar, dan tumbuh bersama ribuan anggota lainnya.
+        </p>
+        <form action="#" class="mx-auto mt-10 max-w-lg">
+          <div class="flex flex-col gap-4 sm:flex-row">
+            <label for="email-cta" class="sr-only">Alamat Email</label>
+            <input type="email" name="email-cta" id="email-cta" class="form-input w-full dark:!bg-dark-base-100" placeholder="Masukkan email Anda...">
+            <button type="submit" class="btn btn-secondary w-full flex-shrink-0 sm:w-auto">Daftar Sekarang</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================= -->
+  <!-- FOOTER                                  -->
+  <!-- ======================================= -->
+  <footer class="bg-neutral text-white/70 dark:bg-dark-base-300 dark:text-dark-neutral/70">
+    <div class="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
+        
+        <!-- Kolom Logo & Sosmed -->
+        <div class="col-span-2 md:col-span-4 lg:col-span-2">
+          <a href="#" class="flex items-center gap-2">
+            <svg class="h-8 w-8 text-primary dark:text-dark-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12 11.5C12.83 11.5 13.5 10.83 13.5 10C13.5 9.17 12.83 8.5 12 8.5C11.17 8.5 10.5 9.17 10.5 10C10.5 10.83 11.17 11.5 12 11.5ZM7 11.5C7.83 11.5 8.5 10.83 8.5 10C8.5 9.17 7.83 8.5 7 8.5C6.17 8.5 5.5 9.17 5.5 10C5.5 10.83 6.17 11.5 7 11.5ZM17 11.5C17.83 11.5 18.5 10.83 18.5 10C18.5 9.17 17.83 8.5 17 8.5C16.17 8.5 15.5 9.17 15.5 10C15.5 10.83 16.17 11.5 17 11.5Z" fill="currentColor"/></svg>
+            <span class="font-serif text-2xl font-bold text-white dark:text-dark-neutral">ForumKita</span>
+          </a>
+          <p class="mt-4 max-w-xs">Membangun koneksi dan berbagi pengetahuan untuk komunitas yang lebih kuat.</p>
+          <div class="mt-6 flex space-x-4">
+            <a href="#" class="text-white/70 hover:text-white dark:text-dark-neutral/70 dark:hover:text-dark-neutral"><i class="ph-fill ph-facebook-logo text-2xl"></i></a>
+            <a href="#" class="text-white/70 hover:text-white dark:text-dark-neutral/70 dark:hover:text-dark-neutral"><i class="ph-fill ph-twitter-logo text-2xl"></i></a>
+            <a href="#" class="text-white/70 hover:text-white dark:text-dark-neutral/70 dark:hover:text-dark-neutral"><i class="ph-fill ph-instagram-logo text-2xl"></i></a>
+            <a href="#" class="text-white/70 hover:text-white dark:text-dark-neutral/70 dark:hover:text-dark-neutral"><i class="ph-fill ph-linkedin-logo text-2xl"></i></a>
+          </div>
+        </div>
+        
+        <!-- Navigasi Footer -->
+        <div>
+          <h4 class="font-semibold text-white dark:text-dark-neutral">Navigasi</h4>
+          <ul class="mt-4 space-y-2">
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Home</a></li>
+            <li><a href="#kategori" class="hover:text-white dark:hover:text-dark-neutral">Kategori</a></li>
+            <li><a href="#diskusi" class="hover:text-white dark:hover:text-dark-neutral">Diskusi</a></li>
+            <li><a href="#fitur" class="hover:text-white dark:hover:text-dark-neutral">Fitur</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-white dark:text-dark-neutral">Komunitas</h4>
+          <ul class="mt-4 space-y-2">
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Panduan</a></li>
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Peraturan</a></li>
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Moderator</a></li>
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Event</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white dark:text-dark-neutral">Legal</h4>
+          <ul class="mt-4 space-y-2">
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Kebijakan Privasi</a></li>
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Syarat & Ketentuan</a></li>
+            <li><a href="#" class="hover:text-white dark:hover:text-dark-neutral">Hubungi Kami</a></li>
+          </ul>
+        </div>
+
+      </div>
+      
+      <!-- Copyright -->
+      <div class="mt-12 border-t border-white/10 pt-8 text-center dark:border-dark-neutral/10">
+        <p class="text-sm">&copy; 2025 ForumKita. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================= -->
+  <!-- MODAL DIALOG (Contoh)                 -->
+  <!-- ======================================= -->
+  <div x-show="isModalOpen" 
+       x-transition:enter="transition ease-out duration-300"
+       x-transition:enter-start="opacity-0"
+       x-transition:enter-end="opacity-100"
+       x-transition:leave="transition ease-in duration-200"
+       x-transition:leave-start="opacity-100"
+       x-transition:leave-end="opacity-0"
+       class="modal-backdrop" 
+       @click="isModalOpen = false"
+       style="display: none;">
+  </div>
+
+  <div x-show="isModalOpen"
+       x-transition:enter="transition ease-out duration-300"
+       x-transition:enter-start="opacity-0 scale-95"
+       x-transition:enter-end="opacity-100 scale-100"
+       x-transition:leave="transition ease-in duration-200"
+       x-transition:leave-start="opacity-100 scale-100"
+       x-transition:leave-end="opacity-0 scale-95"
+       class="modal-box"
+       style="display: none;">
+    <h3 class="text-2xl font-bold">Demo Fitur Komunitas</h3>
+    <p class="mt-4 text-neutral/70 dark:text-dark-neutral/70">
+      Ini adalah placeholder untuk video demo atau galeri gambar yang menunjukkan fitur-fitur luar biasa dari komunitas kami.
+    </p>
+    <!-- Placeholder Video -->
+    <div class="mt-6 h-64 w-full rounded-lg bg-base-200 dark:bg-dark-base-200">
+      <p class="flex h-full items-center justify-center text-center text-neutral/50 dark:text-dark-neutral/50">
+        [Placeholder Video Demo]
+      </p>
+    </div>
+    <div class="mt-6 text-right">
+      <button @click="isModalOpen = false" class="btn btn-primary">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- Memuat Alpine.js v3 CDN (WAJIB di akhir body) -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+</body>
+</html>
