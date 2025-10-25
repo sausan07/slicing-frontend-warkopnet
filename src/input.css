@@ -27,7 +27,7 @@ layer(base);
 
 @utility btn {
   /* Komponen Tombol (Button) */
-  @apply inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-3 font-semibold shadow-xs transition-all duration-300 ease-in-out;
+  @apply inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-3 font-semibold shadow-2xs transition-all duration-300 ease-in-out;
   @apply focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
   @apply dark:focus-visible:outline-dark-primary;
 }
@@ -119,35 +119,35 @@ layer(base);
 
 @utility form-input {
   /* Override Elemen Form Bawaan */
-  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-xs transition duration-300;
+  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-2xs transition duration-300;
   @apply placeholder:text-neutral/40 focus:border-primary focus:ring-3 focus:ring-primary/20 focus:ring-opacity-50;
   @apply dark:border-dark-neutral/20 dark:bg-dark-base-100 dark:text-dark-neutral dark:placeholder:text-dark-neutral/40;
   @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary/20;
 }
 
 @utility form-textarea {
-  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-xs transition duration-300;
+  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-2xs transition duration-300;
   @apply placeholder:text-neutral/40 focus:border-primary focus:ring-3 focus:ring-primary/20 focus:ring-opacity-50;
   @apply dark:border-dark-neutral/20 dark:bg-dark-base-100 dark:text-dark-neutral dark:placeholder:text-dark-neutral/40;
   @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary/20;
 }
 
 @utility form-select {
-  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-xs transition duration-300;
+  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-2xs transition duration-300;
   @apply placeholder:text-neutral/40 focus:border-primary focus:ring-3 focus:ring-primary/20 focus:ring-opacity-50;
   @apply dark:border-dark-neutral/20 dark:bg-dark-base-100 dark:text-dark-neutral dark:placeholder:text-dark-neutral/40;
   @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary/20;
 }
 
 @utility form-multiselect {
-  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-xs transition duration-300;
+  @apply w-full rounded-lg border-neutral/20 bg-base-100 shadow-2xs transition duration-300;
   @apply placeholder:text-neutral/40 focus:border-primary focus:ring-3 focus:ring-primary/20 focus:ring-opacity-50;
   @apply dark:border-dark-neutral/20 dark:bg-dark-base-100 dark:text-dark-neutral dark:placeholder:text-dark-neutral/40;
   @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary/20;
 }
 
 @utility form-checkbox {
-  @apply rounded-sm border-neutral/30 text-primary shadow-xs transition duration-300;
+  @apply rounded-xs border-neutral/30 text-primary shadow-2xs transition duration-300;
   @apply focus:border-primary-focus focus:ring-3 focus:ring-primary/20 focus:ring-offset-0;
   @apply dark:border-dark-neutral/30 dark:text-dark-primary dark:focus:border-dark-primary;
   @apply dark:focus:ring-dark-primary/20 dark:focus:ring-offset-dark-base-100;
@@ -155,7 +155,7 @@ layer(base);
 }
 
 @utility form-radio {
-  @apply rounded-sm border-neutral/30 text-primary shadow-xs transition duration-300;
+  @apply rounded-xs border-neutral/30 text-primary shadow-2xs transition duration-300;
   @apply focus:border-primary-focus focus:ring-3 focus:ring-primary/20 focus:ring-offset-0;
   @apply dark:border-dark-neutral/30 dark:text-dark-primary dark:focus:border-dark-primary;
   @apply dark:focus:ring-dark-primary/20 dark:focus:ring-offset-dark-base-100;
@@ -165,6 +165,24 @@ layer(base);
 @utility form-label {
   @apply mb-1 block text-sm font-medium text-neutral;
   @apply dark:text-dark-neutral/90;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 }
 
 @layer base {
